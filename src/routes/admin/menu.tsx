@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Edit2, Eye, EyeOff, Plus, Star, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
-import dish1 from "@/assets/dish1.png";
+import dish1 from "@/assets/dish1.webp";
 import { PRESET_DISH_IMAGES } from "@/data/enso-seed";
 import { makeId, storage, useRestaurantSync } from "@/lib/restaurant-storage";
 import type { DietaryType, MenuCategory, MenuItem } from "@/types/restaurant";

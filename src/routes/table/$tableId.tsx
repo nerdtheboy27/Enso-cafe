@@ -17,7 +17,7 @@ import {
   X,
 } from "lucide-react";
 import { toast } from "sonner";
-import dish1 from "@/assets/dish1.png";
+import dish1 from "@/assets/dish1.webp";
 import { QrCodeSvg } from "@/components/restaurant/QrCodeSvg";
 import {
   placeTableOrder,

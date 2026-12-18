@@ -1,12 +1,12 @@
 import { format } from "date-fns";
-import dish1 from "@/assets/dish1.png";
-import dish2 from "@/assets/dish2.png";
-import dish3 from "@/assets/dish3.png";
-import trufflePastaImg from "@/assets/truffle pasta.png";
-import saffronLobsterImg from "@/assets/saffron lobster.png";
-import pistachioFondantImg from "@/assets/PISTACHIO FONDANT.png";
-import heroBannerImg from "@/assets/herobanner.png";
-import ctaBannerImg from "@/assets/cta banner-clean.png";
+import dish1 from "@/assets/dish1.webp";
+import dish2 from "@/assets/dish2.webp";
+import dish3 from "@/assets/dish3.webp";
+import trufflePastaImg from "@/assets/truffle pasta.webp";
+import saffronLobsterImg from "@/assets/saffron lobster.webp";
+import pistachioFondantImg from "@/assets/PISTACHIO FONDANT.webp";
+import heroBannerImg from "@/assets/herobanner.webp";
+import ctaBannerImg from "@/assets/cta banner-clean.webp";
 
 import type {
   AuditEvent,

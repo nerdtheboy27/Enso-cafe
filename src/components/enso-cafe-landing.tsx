@@ -18,18 +18,18 @@ import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } 
 import { Link, useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 
-import heroImage from "@/assets/herobanner.png";
-import truffleImage from "@/assets/truffle pasta.png";
-import lobsterImage from "@/assets/saffron lobster.png";
-import fondantImage from "@/assets/PISTACHIO FONDANT.png";
-import dish1 from "@/assets/dish1.png";
-import bannerImage from "@/assets/cta banner-clean.png";
+import heroImage from "@/assets/herobanner.webp";
+import truffleImage from "@/assets/truffle pasta.webp";
+import lobsterImage from "@/assets/saffron lobster.webp";
+import fondantImage from "@/assets/PISTACHIO FONDANT.webp";
+import dish1 from "@/assets/dish1.webp";
+import bannerImage from "@/assets/cta banner-clean.webp";
 import serverImage from "@/assets/enso-cafe-server.webp";
 import chefJames from "@/assets/chef-james.webp";
 import chefElena from "@/assets/chef-elena.webp";
 import chefTakeshi from "@/assets/chef-takeshi.webp";
 import reservationImage from "@/assets/reservation-table.webp";
-import arrowPng from "@/assets/030.png";
+import arrowPng from "@/assets/030.webp";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {
@@ -332,6 +332,8 @@ function Hero() {
       <img
         src={heroImage}
         alt="Sesame glazed wings on a black ceramic plate"
+        fetchPriority="high"
+        decoding="sync"
         className="absolute inset-0 h-full w-full object-cover object-[85%_center] md:object-[90%_center]"
       />
       <div className="absolute inset-0 bg-background/50 lg:bg-transparent" />
@@ -443,6 +445,7 @@ function MenuSection() {
                       src={dish.image || dish1}
                       alt={dish.name}
                       loading="lazy"
+                      decoding="async"
                       width={768}
                       height={768}
                       className="h-[280px] w-[280px] object-contain transition-transform duration-700 group-hover:rotate-6 group-hover:scale-105 sm:h-[320px] sm:w-[320px] lg:h-[340px] lg:w-[340px]"
