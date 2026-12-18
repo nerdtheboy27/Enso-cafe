@@ -1,9 +1,9 @@
-import server from '../dist/server/server.js';
+import server from "../dist/server/server.js";
 
 export default async function handler(req, res) {
   try {
-    const protocol = req.headers['x-forwarded-proto'] || 'https';
-    const host = req.headers['x-forwarded-host'] || req.headers.host;
+    const protocol = req.headers["x-forwarded-proto"] || "https";
+    const host = req.headers["x-forwarded-host"] || req.headers.host;
     const url = new URL(req.url, `${protocol}://${host}`);
 
     const requestInit = {
@@ -11,13 +11,13 @@ export default async function handler(req, res) {
       headers: req.headers,
     };
 
-    if (req.method !== 'GET' && req.method !== 'HEAD') {
+    if (req.method !== "GET" && req.method !== "HEAD") {
       // Vercel parses req.body automatically. We need to stringify it if it's an object
       if (req.body) {
-        requestInit.body = typeof req.body === 'string' ? req.body : JSON.stringify(req.body);
+        requestInit.body = typeof req.body === "string" ? req.body : JSON.stringify(req.body);
       } else {
         requestInit.body = req;
-        requestInit.duplex = 'half';
+        requestInit.duplex = "half";
       }
     }
 
@@ -25,7 +25,7 @@ export default async function handler(req, res) {
     const webResponse = await server.fetch(webRequest, process.env, {});
 
     res.status(webResponse.status);
-    
+
     // Set headers
     webResponse.headers.forEach((value, key) => {
       res.setHeader(key, value);
@@ -42,6 +42,6 @@ export default async function handler(req, res) {
     }
   } catch (error) {
     console.error(error);
-    res.status(500).send('Internal Server Error');
+    res.status(500).send("Internal Server Error");
   }
 }

@@ -160,9 +160,17 @@
     text-rendering: optimizeLegibility;
   }
 
-  button, a, select, input { cursor: pointer; }
+  button,
+  a,
+  select,
+  input {
+    cursor: pointer;
+  }
 
-  ::selection { background: var(--primary); color: var(--primary-foreground); }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
 }
 
 @utility site-shell {
@@ -200,7 +208,12 @@
 }
 
 @utility bg-cta-shade {
-  background: linear-gradient(90deg, oklch(0.08 0 0 / 96%) 0%, oklch(0.08 0 0 / 76%) 38%, transparent 72%);
+  background: linear-gradient(
+    90deg,
+    oklch(0.08 0 0 / 96%) 0%,
+    oklch(0.08 0 0 / 76%) 38%,
+    transparent 72%
+  );
 }
 
 @utility form-control {
@@ -214,25 +227,48 @@
   font-size: 0.75rem;
   color: var(--form-foreground);
   outline: none;
-  &:focus { border-color: var(--primary); box-shadow: 0 0 0 2px color-mix(in oklab, var(--primary) 22%, transparent); }
+  &:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px color-mix(in oklab, var(--primary) 22%, transparent);
+  }
 }
 
 @utility scrollbar-hide {
   scrollbar-width: none;
-  &::-webkit-scrollbar { display: none; }
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
-
-
 
 @media (max-width: 767px) {
   :root {
     --text-hero: clamp(3.6rem, 17vw, 5.1rem);
     --text-section: clamp(3rem, 13vw, 4.4rem);
   }
-  .site-shell { width: calc(100% - 2.5rem); }
+  .site-shell {
+    width: calc(100% - 2.5rem);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
 }
